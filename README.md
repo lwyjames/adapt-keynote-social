@@ -2,7 +2,7 @@
 
 从可核对的产品变化出发，为竖屏观看单独编排开场、操作与结果。把整个目录交给支持本地 Skill 的环境，使用 [SKILL.md](SKILL.md) 规划创意。若只做分镜或剪辑表，无需安装浏览器或其他 Skill。
 
-**[工作流指导书](docs/workflow-guide.md)**　用自带测试片完成三秒竖片，再改一条字幕。
+**[工作流指导书](docs/workflow-guide.md)**　用方框测试片练习，试改一句开场字幕。
 
 ## 第一次尝试
 
@@ -28,4 +28,4 @@ python3 scripts/render.py stage-plan.json --stage stage.html --out work/stage --
 
 在 Windows 已启用的 Python 环境中，可将命令里的 `python3` 换成 `python`。要验证修改，请保留首版并换一个新的输出目录。
 
-[更新记录](CHANGELOG.md) · [发行前指导书核查清单](docs/release-checklist.md)
+[更新记录](CHANGELOG.md) · [维护者 · 发行核查与复测示例](docs/release-checklist.md)
