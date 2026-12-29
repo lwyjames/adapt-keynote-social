@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>竖屏预览 · 静音</title>
+<style>
+*{margin:0}body{display:grid;background:#08090b;height:100dvh;place-items:center}
+img{height:100%;max-width:100vw;max-height:100dvh;object-fit:contain;cursor:pointer;user-select:none}
+</style>
+<img id="frame" alt="静音预览，点按暂停或继续">
+<script>
+'use strict'
+const {images,frames,fps}=__FRAMES__
+const el=document.querySelector('#frame'), duration=frames.length/fps
+let time=0,playing=false,epoch=0,raf,current=-1
+function draw(t){
+  time=Math.min(duration,Math.max(0,t))
+  const n=frames[Math.min(frames.length-1,Math.floor(time*fps+1e-8))]
+  if(n!==current){current=n;el.src='data:image/png;base64,'+images[n]}
+}
+function pause(){playing=false;cancelAnimationFrame(raf)}
+function seek(t){pause();draw(t)}
+function loop(now){
+  if(!playing)return
+  draw((now-epoch)/1000)
+  if(time<duration)raf=requestAnimationFrame(loop)
+  else pause()
+}
+function play(){
+  if(playing)return
+  if(time>=duration)draw(0)
+  epoch=performance.now()-time*1000
+  playing=true
+  raf=requestAnimationFrame(loop)
+}
+function replay(){seek(0);play()}
+document.onclick=()=>playing?pause():play()
+document.onkeydown=e=>{
+  if(e.code==='Space')document.onclick()
+  else if(e.code==='Home')replay()
+  else if(e.code==='ArrowRight'||e.code==='ArrowLeft')seek(time+(e.code==='ArrowRight'?1:-1)/fps)
+  else return
+  e.preventDefault()
+}
+window.demo={play,pause,seek,replay,duration,fps,get time(){return time},get playing(){return playing},ready:false}
+draw(0)
+el.decode().then(()=>{demo.ready=true;play()})
+</script></html>
