@@ -1,13 +1,47 @@
 """Create a 2 s geometry chart and a 3 s silent result without external assets."""
 import argparse
 import hashlib
+import os
+import shutil
 import json
 from pathlib import Path
 import subprocess
 import sys
 
+def preflight():
+    missing = [name for name in ('ffmpeg', 'ffprobe') if not shutil.which(name)]
+    if missing:
+        raise SystemExit('缺少 ' + ', '.join(missing) + '。可先看 docs/practice 中的短片，或直接练习改分镜。')
+    try:
+        from playwright.sync_api import sync_playwright, Error
+    except ImportError:
+        raise SystemExit('未安装 Playwright。可先看 docs/practice 中的短片，制作环境见 README。')
+    try:
+        with sync_playwright() as pw:
+            browser = pw.chromium.launch(executable_path=os.getenv('CHROMIUM_PATH') or None)
+            browser.close()
+    except (Error, OSError) as exc:
+        raise SystemExit('无法启动 Chromium。可先看 docs/practice 中的短片。'
+                         '制作时按 README 安装浏览器或核对 CHROMIUM_PATH。') from exc
+
+
+def new_output(requested):
+    for n in range(1, 1001):
+        path = requested if n == 1 else requested.with_name(f'{requested.name}-{n:02d}')
+        try:
+            path.mkdir(parents=True, exist_ok=False)
+        except FileExistsError:
+            continue
+        print(f'本次练习目录  {path}', flush=True)
+        return path
+    raise SystemExit('输出目录已占用，请另选目录。')
+
+
 def make(folder):
-    folder.mkdir(parents=True,exist_ok=False)
+    if not folder.name or folder.name == '..':
+        raise SystemExit('请指定新目录名，例如 work/first。')
+    preflight()
+    folder = new_output(folder)
     source=folder/'chart.mp4'
     subprocess.run(['ffmpeg','-nostdin','-v','error','-f','lavfi','-i',
         'color=c=0x143353:s=288x432:r=24:d=2',

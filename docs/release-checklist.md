@@ -77,3 +77,12 @@ python3 scripts/render.py work/first/plan-v02.json --video work/first/chart.mp4 
 - **为什么不自动推近手机？** 渲染器按比例容纳完整画面。额外机位、多层剧情和新机框需另行制作。
 - **环境缺什么？** 本地渲染需 Python 3.10+、Playwright、Chromium 及可用中文字体。样例和 MP4 读写另需 FFmpeg、ffprobe 和 libx264。可用 `CHROMIUM_PATH` 指定浏览器。
 - **提示目录已存在或预览太大？** 保留之前的结果，换新目录。每次最多 1,800 帧，预览内嵌图像总量限 80 MiB，必要时先缩小或分段。
+
+## 新手入口和候选包复核
+
+- [ ] 用未登录 GitHub 的窗口从首页下载单项 ZIP，确认大小和摘要与 [下载清单](https://github.com/lwyjames/adapt-keynote-social/blob/main/downloads/README.md) 一致，能找到指导书和练习。
+- [ ] 解压后顶层只有 `adapt-keynote-social`，下一层直接包含 SKILL.md 和配套文件。排除仓库设置与 downloads 目录，勿重复压入旧包。此包保留源码的显示与调用配置。
+- [ ] 用空白账号分别验证 ChatGPT 和 WorkBuddy，记录平台、版本、账号权限、上传提示、名称、启用状态和实际调用证据。用首页原题先试一次，再在同一对话只改一处，记录用时和偏差。不能仅凭本地加载或相似回答判定通过。
+- [ ] 每次修改指导书、示例或能力后，重新检查题面、资源、依赖和安装包。变更包名并更新首页、校验值及验收状态。仅对已实测的平台说明兼容性。
+
+示例预检若失败，不应创建输出目录。验证同名重试保留上次结果，后续命令使用新打印的目录。直接运行渲染器仍要另给新目录。

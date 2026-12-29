@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### 2026-12-29 · 新手体验 RC1
+
+- 首页提供[单项候选 ZIP](https://github.com/lwyjames/adapt-keynote-social/raw/refs/heads/main/downloads/adapt-keynote-social-20261229-rc1.zip)、两个平台的导入入口及两轮练习。候选包通过离线检查，尚未经两端真实账号验收。
+- 提供两秒原片与两版三秒静音预览。仅示例程序新增浏览器预检和重试换目录，正式渲染器保持原样。
+
 ### 2026-12-29 · 使用文档
 
 - 指导书仅保留使用者需要准备、提问、选择、修改和验收的步骤。技术示例移至[维护者复测资料](docs/release-checklist.md)。
